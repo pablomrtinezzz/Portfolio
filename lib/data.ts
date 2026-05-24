@@ -35,11 +35,11 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/pablomrtinezzz/Kognis',
     gradient: 'from-emerald-600/20 via-teal-500/10 to-transparent',
     images: [
-      '/projects/kognis/384shots_so.png',
-      '/projects/kognis/581shots_so.png',
-      '/projects/kognis/664shots_so.png',
-      '/projects/kognis/838shots_so.png',
-      '/projects/kognis/955shots_so.png',
+      '/projects/kognis/384shots_so.webp',
+      '/projects/kognis/581shots_so.webp',
+      '/projects/kognis/664shots_so.webp',
+      '/projects/kognis/838shots_so.webp',
+      '/projects/kognis/955shots_so.webp',
     ],
   },
   // 2 — Full B2B platform, most complete showcase
@@ -57,13 +57,13 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/pablomrtinezzz/BlindCreators',
     gradient: 'from-blue-600/20 via-cyan-500/10 to-transparent',
     images: [
-      '/projects/blind-creators/screen-1.jpg',
-      '/projects/blind-creators/screen-2.jpg',
-      '/projects/blind-creators/screen-3.jpg',
-      '/projects/blind-creators/screen-4.jpg',
-      '/projects/blind-creators/screen-5.jpg',
-      '/projects/blind-creators/screen-6.jpg',
-      '/projects/blind-creators/screen-7.jpg',
+      '/projects/blind-creators/screen-1.webp',
+      '/projects/blind-creators/screen-2.webp',
+      '/projects/blind-creators/screen-3.webp',
+      '/projects/blind-creators/screen-4.webp',
+      '/projects/blind-creators/screen-5.webp',
+      '/projects/blind-creators/screen-6.webp',
+      '/projects/blind-creators/screen-7.webp',
     ],
   },
   // 3 — Research/academic depth, ML + 20k dataset + PDF report
@@ -81,7 +81,7 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/pablomrtinezzz/Steganography-Detection',
     gradient: 'from-violet-600/20 via-purple-500/10 to-transparent',
     images: [
-      '/projects/steganography/screen_1.jpg',
+      '/projects/steganography/screen_1.webp',
     ],
     pdfUrl: '/projects/steganography/report.pdf',
     pdfCopy: 'Leer informe de análisis',
@@ -102,9 +102,9 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/DACD-Daniel-y-Pablo/LiveSportsPromo',
     gradient: 'from-red-600/20 via-rose-500/10 to-transparent',
     images: [
-      '/projects/live-sports/screen-1.jpg',
-      '/projects/live-sports/screen-2.jpg',
-      '/projects/live-sports/screen-3.jpg',
+      '/projects/live-sports/screen-1.webp',
+      '/projects/live-sports/screen-2.webp',
+      '/projects/live-sports/screen-3.webp',
     ],
     pdfUrl: '/projects/live-sports/report.pdf',
     pdfCopy: 'Ver documentación del proyecto',
@@ -125,8 +125,8 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/pablomrtinezzz/Flight_tracker',
     gradient: 'from-orange-600/20 via-amber-500/10 to-transparent',
     images: [
-      '/projects/flight-tracker/screen_1.jpg',
-      '/projects/flight-tracker/screen_2.jpg',
+      '/projects/flight-tracker/screen_1.webp',
+      '/projects/flight-tracker/screen_2.webp',
     ],
   },
 ]
@@ -137,7 +137,7 @@ export interface Album {
   title: string
   artist: string
   genre: string
-  /** public/albums/<name>.jpg */
+  /** public/albums/album-*.webp */
   cover: string
   /**
    * Direct album URL on Spotify, e.g. https://open.spotify.com/album/41MnTivkwTO3UUJ7DrqEjJ
@@ -152,7 +152,7 @@ export interface Movie {
   year: number
   genre: string
   genreEn?: string
-  /** public/movies/<name>.jpg */
+  /** public/movies/movie-*.webp */
   cover: string
 }
 
@@ -170,75 +170,75 @@ export const recommendations = {
       title: 'Good Kid, M.A.A.D City',
       artist: 'Kendrick Lamar',
       genre: 'Hip-Hop',
-      cover: '/albums/good-kid-maad-city.jpg',
+      cover: '/albums/good-kid-maad-city.webp',
       spotifyUrl: 'https://open.spotify.com/album/748dZDqSZy6aPXKcI9H80u',
     },
     {
       title: 'The Miseducation of Lauryn Hill',
       artist: 'Lauryn Hill',
       genre: 'R&B',
-      cover: '/albums/miseducation-lauryn-hill.jpg',
+      cover: '/albums/miseducation-lauryn-hill.webp',
       spotifyUrl: 'https://open.spotify.com/intl-es/album/1BZoqf8Zje5nGdwZhOjAtD',
     },
     {
       title: 'VISIÓN TÚNEL',
       artist: 'Cruz Cafuné',
       genre: 'Rap',
-      cover: '/albums/vision-tunel.jpg',
-      spotifyUrl: 'https://open.spotify.com/album/4DM8p5oOEbrBM5xzoO6qYU'
+      cover: '/albums/vision-tunel.webp',
+      spotifyUrl: 'https://open.spotify.com/album/4DM8p5oOEbrBM5xzoO6qYU',
     },
     {
       title: 'Blonde',
       artist: 'Frank Ocean',
       genre: 'R&B/Soul',
-      cover: '/albums/blonde.jpg',
+      cover: '/albums/blonde.webp',
       spotifyUrl: 'https://open.spotify.com/album/2v6ANhWhZBUKkg6pJJBs3B',
     },
     {
       title: '4 Your Eyez Only',
       artist: 'J. Cole',
       genre: 'Hip-Hop',
-      cover: '/albums/4-your-eyez-only.jpg',
+      cover: '/albums/4-your-eyez-only.webp',
       spotifyUrl: 'https://open.spotify.com/album/3CCnGldVQ90c26aFATC1PW',
     },
     {
       title: 'The College Dropout',
       artist: 'Kanye West',
       genre: 'Hip-Hop',
-      cover: '/albums/college-dropout.jpg',
+      cover: '/albums/college-dropout.webp',
       spotifyUrl: 'https://open.spotify.com/album/4Uv86qWpGTxf7fU7lG5X6F',
     },
     {
       title: 'Alfredo 2',
       artist: 'Freddie Gibbs & The Alchemist',
       genre: 'Rap',
-      cover: '/albums/alfredo.jpg',
+      cover: '/albums/alfredo.webp',
       spotifyUrl: 'https://open.spotify.com/album/5WrpCQmbTUZuzNxGCPUFSV',
     },
     {
       title: 'The Best of Sade',
       artist: 'Sade',
       genre: 'R&B/Soul',
-      cover: '/albums/best-of-sade.jpg',
+      cover: '/albums/best-of-sade.webp',
       spotifyUrl: 'https://open.spotify.com/album/3uSWaQxJAdm5MWKQkQJNoK',
     },
     {
       title: "What's Going On",
       artist: 'Marvin Gaye',
       genre: 'Soul',
-      cover: '/albums/whats-going-on.jpg',
+      cover: '/albums/whats-going-on.webp',
       spotifyUrl: 'https://open.spotify.com/album/3mH6qwIy9crq0I9YQbOuDf',
     },
   ] as Album[],
 
   movies: [
-    { title: 'Interstellar',             year: 2014, genre: 'Sci-Fi',                cover: '/movies/interstellar.jpg'       },
-    { title: 'En busca de la felicidad', titleEn: 'The Pursuit of Happyness', year: 2006, genre: 'Drama',  cover: '/movies/en-busca-felicidad.jpg' },
-    { title: 'Soul',                     year: 2020, genre: 'Animación / Filosofía',  genreEn: 'Animation / Philosophy', cover: '/movies/soul.jpg' },
-    { title: 'Oppenheimer',              year: 2023, genre: 'Biopic / Thriller',      cover: '/movies/oppenheimer.jpg'        },
-    { title: 'Matrix',                   year: 1999, genre: 'Sci-Fi',                cover: '/movies/matrix.jpg'             },
-    { title: 'La La Land',               year: 2016, genre: 'Romance / Musical',     cover: '/movies/la-la-land.jpg'         },
-    { title: 'Whiplash',                 year: 2014, genre: 'Drama / Música',        genreEn: 'Drama / Music', cover: '/movies/whiplash.jpg' },
+    { title: 'Interstellar',             year: 2014, genre: 'Sci-Fi',                cover: '/movies/interstellar.webp'       },
+    { title: 'En busca de la felicidad', titleEn: 'The Pursuit of Happyness', year: 2006, genre: 'Drama', cover: '/movies/en-busca-felicidad.webp' },
+    { title: 'Soul',                     year: 2020, genre: 'Animación / Filosofía',  genreEn: 'Animation / Philosophy', cover: '/movies/soul.webp' },
+    { title: 'Oppenheimer',              year: 2023, genre: 'Biopic / Thriller',      cover: '/movies/oppenheimer.webp'        },
+    { title: 'Matrix',                   year: 1999, genre: 'Sci-Fi',                cover: '/movies/matrix.webp'             },
+    { title: 'La La Land',               year: 2016, genre: 'Romance / Musical',     cover: '/movies/la-la-land.webp'         },
+    { title: 'Whiplash',                 year: 2014, genre: 'Drama / Música',        genreEn: 'Drama / Music', cover: '/movies/whiplash.webp' },
   ] as Movie[],
 
   articles: [

@@ -1,11 +1,5 @@
 'use client'
 
-/**
- * Projects — Horizontal carousel.
- * Order: Currently Developing → MVP → Done
- * Scroll: mouse wheel + drag + touch swipe
- */
-
 import { useRef, useState, useEffect } from 'react'
 import { motion, useMotionValue } from 'framer-motion'
 import { ExternalLink, Lock, ChevronLeft, ChevronRight, FileText } from 'lucide-react'
@@ -17,7 +11,6 @@ import { StatusBadge, TechBadge } from '@/components/ui/Badge'
 import { useLang } from '@/context/LanguageContext'
 import translations from '@/lib/i18n'
 
-// Order is defined in lib/data.ts — no auto-sort here
 const projects = rawProjects
 
 // ─── Terminal mock ────────────────────────────────────────────────────────────
@@ -78,6 +71,7 @@ function ImageArea({ project, index, terminalLines }: {
             alt={`${project.title} — screenshot ${active + 1}`}
             fill
             sizes="(max-width: 768px) 85vw, 374px"
+            unoptimized
             className="object-contain"
             priority={index === 0}
             onError={() => setImgFailed(true)}
@@ -158,6 +152,7 @@ function ProjectCard({ project, index, defaultPdf, terminalLines }: {
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 px-5 py-3 font-mono text-xs rounded-lg border border-neon-cyan/30 text-neon-cyan hover:border-neon-cyan hover:bg-neon-cyan/5 transition-all duration-200 w-fit"
               onClick={(e) => e.stopPropagation()}
+              draggable={false}
             >
               <Lock className="w-3 h-3 group-hover:hidden" />
               <ExternalLink className="w-3 h-3 hidden group-hover:block" />
@@ -171,6 +166,7 @@ function ProjectCard({ project, index, defaultPdf, terminalLines }: {
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2 px-5 py-3 font-mono text-xs rounded-lg border border-violet-500/30 text-violet-400 hover:border-violet-400 hover:bg-violet-500/5 transition-all duration-200 w-fit"
                 onClick={(e) => e.stopPropagation()}
+                draggable={false}
               >
                 <FileText className="w-3 h-3" />
                 <span>{pdfCopy}</span>
@@ -192,28 +188,34 @@ export default function Projects() {
   const x = useMotionValue(0)
   const { lang } = useLang()
   const tr = translations[lang].projects
+  const wasDragging = useRef(false)
 
-  const [windowWidth, setWindowWidth] = useState(1280)
-  useEffect(() => {
-    setWindowWidth(window.innerWidth)
-    const onResize = () => setWindowWidth(window.innerWidth)
-    window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
-  }, [])
-
-  const CARD_WIDTH = 740
-  const GAP = 24
-  const TOTAL_WIDTH = projects.length * (CARD_WIDTH + GAP)
-  const leftConstraint = -(TOTAL_WIDTH - windowWidth + 48)
-
-  const leftConstraintRef = useRef(leftConstraint)
+  const [leftConstraint, setLeftConstraint] = useState(-2000)
+  const leftConstraintRef = useRef(-2000)
   leftConstraintRef.current = leftConstraint
 
+  // Calculate real drag constraint from DOM after layout settles
+  useEffect(() => {
+    const el = carouselRef.current
+    if (!el) return
+    const update = () => {
+      const overflow = el.scrollWidth - el.offsetWidth
+      const next = -Math.max(0, overflow)
+      setLeftConstraint(next)
+      leftConstraintRef.current = next
+      if (x.get() < next) x.set(next)
+    }
+    const t = setTimeout(update, 150)
+    const ro = new ResizeObserver(update)
+    ro.observe(el)
+    return () => { clearTimeout(t); ro.disconnect() }
+  }, [x])
+
+  // Horizontal trackpad/wheel scroll
   useEffect(() => {
     const el = sectionRef.current
     if (!el) return
     const onWheel = (e: WheelEvent) => {
-      // Only intercept horizontal trackpad gestures — let vertical scroll reach the page
       if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return
       e.preventDefault()
       x.set(Math.max(leftConstraintRef.current, Math.min(0, x.get() - e.deltaX)))
@@ -250,15 +252,23 @@ export default function Projects() {
       <motion.div
         ref={carouselRef}
         className="flex gap-6 px-6 md:px-[max(24px,calc((100vw-1280px)/2))] select-none"
+        style={{ x, touchAction: 'pan-y' }}
         drag="x"
         dragConstraints={{ left: leftConstraint, right: 0 }}
-        dragElastic={0.1}
+        dragElastic={0.08}
         dragMomentum
-        style={{ x }}
         whileTap={{ cursor: 'grabbing' }}
         initial={{ opacity: 0 }}
         animate={isInView ? { opacity: 1 } : {}}
         transition={{ duration: 0.5, delay: 0.2 }}
+        onDragStart={() => { wasDragging.current = true }}
+        onDragEnd={(_, info) => {
+          void info
+          setTimeout(() => { wasDragging.current = false }, 100)
+        }}
+        onClickCapture={(e) => {
+          if (wasDragging.current) e.stopPropagation()
+        }}
       >
         {projects.map((project, i) => (
           <ProjectCard

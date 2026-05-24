@@ -6,7 +6,7 @@ const translations = {
       projects: 'Proyectos',
       stack: 'Stack',
       about: 'Sobre mí',
-      picks: 'Recommendations',
+      picks: 'Picks personales',
       hire: 'Contratar',
     },
     hero: {
@@ -38,8 +38,8 @@ const translations = {
       japan: 'Japón en el radar',
     },
     picks: {
-      label: '— Recommendations',
-      heading: 'Lo que me mueve',
+      label: '— Picks personales',
+      heading: 'Picks personales',
       albums: { label: 'Álbumes en bucle', description: 'Lo que suena mientras codifico' },
       movies: { label: 'Películas top', description: 'Las que te hacen pensar después' },
       articles: { label: 'Lecturas', description: 'Artículos que vale la pena leer' },
@@ -63,7 +63,7 @@ const translations = {
       projects: 'Projects',
       stack: 'Stack',
       about: 'About',
-      picks: 'Picks',
+      picks: 'Personal picks',
       hire: 'Hire me',
     },
     hero: {
@@ -95,8 +95,8 @@ const translations = {
       japan: 'Japan on the radar',
     },
     picks: {
-      label: '— Recommendations',
-      heading: 'What moves me',
+      label: '— Personal picks',
+      heading: 'Personal picks',
       albums: { label: 'On repeat', description: 'What plays while I code' },
       movies: { label: 'Top films', description: 'The ones that make you think' },
       articles: { label: 'Reading list', description: 'Articles worth your time' },

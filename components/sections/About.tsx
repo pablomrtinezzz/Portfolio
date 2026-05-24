@@ -2,80 +2,44 @@
 
 import { useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { MapPin, Flame, Plane, Heart, GraduationCap, Waves, ChevronLeft, ChevronRight } from 'lucide-react'
+import { MapPin, Flame, Plane, Heart, GraduationCap, Waves } from 'lucide-react'
 import Image from 'next/image'
 import { useLang } from '@/context/LanguageContext'
 import translations from '@/lib/i18n'
+import { CoverFlow } from '@/components/ui/CoverFlow'
 
 const PHOTOS = [
-  '/about/photo-1.jpg',
-  '/about/photo-2.jpg',
-  '/about/photo-3.jpg',
-  '/about/photo-4.jpg',
-  '/about/photo-5.jpg',
-  '/about/photo-6.jpg',
-  '/about/photo-7.jpg',
+  '/about/photo-1.webp',
+  '/about/photo-2.webp',
+  '/about/photo-3.webp',
+  '/about/photo-4.webp',
+  '/about/photo-5.webp',
+  '/about/photo-6.webp',
+  '/about/photo-7.webp',
 ]
 
-function PhotoCarousel() {
-  const [active, setActive] = useState(0)
-  const [failed, setFailed] = useState<Record<number, boolean>>({})
-  const total = PHOTOS.length
-
-  const prev = () => setActive((a) => (a - 1 + total) % total)
-  const next = () => setActive((a) => (a + 1) % total)
-
+function PhotoItem({ src, alt, w, h }: { src: string; alt: string; w: number; h: number }) {
+  const [failed, setFailed] = useState(false)
   return (
-    <div className="relative w-full">
-      {/* Main photo */}
-      <div className="relative w-full aspect-[4/5] sm:aspect-[3/4] rounded-2xl overflow-hidden bg-surface-2">
-        {!failed[active] ? (
-          <Image
-            key={active}
-            src={PHOTOS[active]}
-            alt={`Photo ${active + 1}`}
-            fill
-            unoptimized
-            className="object-cover"
-            onError={() => setFailed((f) => ({ ...f, [active]: true }))}
-          />
-        ) : (
-          <div className="absolute inset-0 bg-surface-3 flex items-center justify-center">
-            <span className="text-gray-700 font-mono text-xs">photo {active + 1}</span>
-          </div>
-        )}
-        {/* Bottom gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent pointer-events-none" />
-      </div>
-
-      {/* Prev / Next buttons */}
-      <button
-        onClick={prev}
-        className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center text-white/80 hover:text-white hover:bg-black/70 transition-all z-10"
-        aria-label="Previous photo"
-      >
-        <ChevronLeft className="w-5 h-5" />
-      </button>
-      <button
-        onClick={next}
-        className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center text-white/80 hover:text-white hover:bg-black/70 transition-all z-10"
-        aria-label="Next photo"
-      >
-        <ChevronRight className="w-5 h-5" />
-      </button>
-
-      {/* Dot indicators */}
-      <div className="flex justify-center gap-1.5 mt-4">
-        {PHOTOS.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setActive(i)}
-            aria-label={`Go to photo ${i + 1}`}
-            className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? 'w-5 bg-neon-cyan' : 'w-1.5 bg-white/20 hover:bg-white/40'
-              }`}
-          />
-        ))}
-      </div>
+    <div
+      className="rounded-2xl overflow-hidden bg-surface-2 relative shadow-xl"
+      style={{ width: w, height: h }}
+    >
+      {!failed ? (
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          unoptimized
+          className="object-cover"
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        <div className="absolute inset-0 bg-surface-3 flex items-center justify-center">
+          <span className="text-gray-700 font-mono text-xs">{alt}</span>
+        </div>
+      )}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
     </div>
   )
 }
@@ -108,13 +72,13 @@ export default function About() {
           className="mb-14"
         >
           <p className="font-mono text-xs text-neon-cyan tracking-widest uppercase mb-3">{tr.label}</p>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-white">
-            {tr.heading}
-          </h2>
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-white">{tr.heading}</h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
-          {/* Left column — bio text */}
+        {/* 4fr text / 5fr photos — gives photos more room */}
+        <div className="grid grid-cols-1 lg:grid-cols-[4fr_5fr] gap-12 lg:gap-16 items-start">
+
+          {/* Left — bio + highlights */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
@@ -170,7 +134,6 @@ export default function About() {
               )}
             </div>
 
-            {/* Highlights list */}
             <div className="mt-10 flex flex-col gap-3">
               {highlights.map(({ icon: Icon, label }, i) => (
                 <motion.div
@@ -189,13 +152,23 @@ export default function About() {
             </div>
           </motion.div>
 
-          {/* Right column — photo carousel */}
+          {/* Right — Cover Flow: tall portrait photos, only 25% of sides visible */}
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.25 }}
           >
-            <PhotoCarousel />
+            <CoverFlow
+              count={PHOTOS.length}
+              cardWidthRatio={0.63}
+              sideScale={0.75}
+              sideShowRatio={0.25}
+              cardHeight={(w) => Math.round(w * 1.5)}
+              autoPlayMs={4500}
+              renderItem={(i, _isActive, w, h) => (
+                <PhotoItem src={PHOTOS[i]} alt={`Photo ${i + 1}`} w={w} h={h} />
+              )}
+            />
           </motion.div>
         </div>
       </div>
