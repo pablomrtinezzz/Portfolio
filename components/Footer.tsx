@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { Github, ExternalLink, Linkedin, Terminal } from 'lucide-react'
+import { Github, ExternalLink, Linkedin, Terminal, Mail } from 'lucide-react'
 import { useLang } from '@/context/LanguageContext'
 import translations from '@/lib/i18n'
 
@@ -25,7 +25,14 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="flex items-center gap-6">
+        <div className="flex flex-wrap items-center gap-6">
+          <a
+            href="mailto:pablomrtinezzz@gmail.com"
+            className="flex items-center gap-1.5 text-xs text-gray-600 hover:text-emerald-400 transition-colors"
+          >
+            <Mail className="w-4 h-4" />
+            Email
+          </a>
           <Link
             href="https://github.com/pablomrtinezzz"
             target="_blank"

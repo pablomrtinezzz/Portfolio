@@ -156,14 +156,6 @@ export interface Movie {
   cover: string
 }
 
-export interface Article {
-  title: string
-  topic: string
-  topicEn?: string
-  url: string
-  color: string
-}
-
 export const recommendations = {
   albums: [
     {
@@ -240,45 +232,4 @@ export const recommendations = {
     { title: 'La La Land',               year: 2016, genre: 'Romance / Musical',     cover: '/movies/la-la-land.webp'         },
     { title: 'Whiplash',                 year: 2014, genre: 'Drama / Música',        genreEn: 'Drama / Music', cover: '/movies/whiplash.webp' },
   ] as Movie[],
-
-  articles: [
-    {
-      title: 'The Model That Could Give Everyone a Personal Tutor',
-      topic: 'The Atlantic · AI & Education · 2026',
-      url: 'https://www.theatlantic.com/technology/archive/2026/01/ai-tutors-education/681234/',
-      color: 'from-blue-900 to-slate-900',
-    },
-    {
-      title: 'The Race to Build AI That Thinks Like a Scientist',
-      topic: 'MIT Technology Review · 2026',
-      url: 'https://www.technologyreview.com/2026/02/12/ai-scientific-reasoning/',
-      color: 'from-violet-900 to-purple-800',
-    },
-    {
-      title: 'How Agentic AI Is Reshaping the Workplace',
-      topic: 'The Economist · Future of Work · 2026',
-      url: 'https://www.economist.com/business/2026/03/07/agentic-ai-workplace',
-      color: 'from-emerald-900 to-teal-800',
-    },
-    {
-      title: "Silicon Valley's New Power Struggle: Who Controls AI Infrastructure",
-      topic: 'Financial Times · Big Tech · 2026',
-      url: 'https://www.ft.com/content/ai-infrastructure-power-2026',
-      color: 'from-orange-900 to-amber-800',
-    },
-    {
-      title: 'The Bitter Lesson — Why Scale Keeps Winning',
-      topic: 'Rich Sutton · IA Clásico imprescindible',
-      topicEn: 'Rich Sutton · Must-read AI classic',
-      url: 'http://www.incompleteideas.net/IncIdeas/BitterLesson.html',
-      color: 'from-rose-900 to-red-800',
-    },
-    {
-      title: 'Attention Is All You Need',
-      topic: 'Google Research · Arxiv · Paper fundacional',
-      topicEn: 'Google Research · Arxiv · Foundational paper',
-      url: 'https://arxiv.org/abs/1706.03762',
-      color: 'from-sky-900 to-blue-800',
-    },
-  ] as Article[],
 }

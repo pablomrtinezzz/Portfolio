@@ -2,9 +2,9 @@
 
 import { useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { Music, Film, Newspaper, Music2 } from 'lucide-react'
+import { Music, Film, Music2 } from 'lucide-react'
 import Image from 'next/image'
-import { recommendations, type Album, type Movie, type Article } from '@/lib/data'
+import { recommendations, type Album, type Movie } from '@/lib/data'
 import { useLang } from '@/context/LanguageContext'
 import translations from '@/lib/i18n'
 import { CoverFlow } from '@/components/ui/CoverFlow'
@@ -127,27 +127,6 @@ function MovieCard({ title, titleEn, year, genre, genreEn, cover, size = 112 }: 
   )
 }
 
-// ─── Article card ─────────────────────────────────────────────────────────────
-
-function ArticleCard({ title, topic, topicEn, url }: Article & { topicEn?: string }) {
-  const { lang } = useLang()
-  const displayTopic = lang === 'en' ? (topicEn ?? topic) : topic
-  const readLabel = translations[lang].picks.read
-
-  return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="flex-none w-64 group cursor-pointer card-glass rounded-xl p-4 card-glass-hover border border-white/5 hover:border-neon-cyan/20 transition-all duration-200"
-    >
-      <p className="text-[10px] font-mono text-neon-cyan mb-2 uppercase tracking-wider">{displayTopic}</p>
-      <p className="text-sm font-medium text-white leading-snug group-hover:text-neon-cyan transition-colors">{title}</p>
-      <p className="text-[10px] text-gray-700 mt-3 font-mono group-hover:text-gray-500 transition-colors">{readLabel}</p>
-    </a>
-  )
-}
-
 // ─── Section ──────────────────────────────────────────────────────────────────
 
 export default function Recommendations() {
@@ -159,7 +138,6 @@ export default function Recommendations() {
   const categories = [
     { id: 'albums' as const,   ...tr.albums,   icon: Music,     color: 'text-pink-400' },
     { id: 'movies' as const,   ...tr.movies,   icon: Film,      color: 'text-blue-400' },
-    { id: 'articles' as const, ...tr.articles, icon: Newspaper, color: 'text-orange-400' },
   ]
 
   return (
@@ -220,18 +198,6 @@ export default function Recommendations() {
                   <MovieCard {...recommendations.movies[i]} size={w} />
                 )}
               />
-            )}
-
-            {/* Articles — plain horizontal scroll */}
-            {id === 'articles' && (
-              <div
-                className="flex gap-3 overflow-x-auto pb-3 max-w-7xl mx-auto px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-                style={{ touchAction: 'pan-x' }}
-              >
-                {recommendations.articles.map((item) => (
-                  <ArticleCard key={item.title} {...item} />
-                ))}
-              </div>
             )}
           </motion.div>
         ))}

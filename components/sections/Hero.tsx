@@ -3,7 +3,7 @@
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { Github, ChevronDown, Linkedin } from 'lucide-react'
+import { Github, ChevronDown, Linkedin, Mail } from 'lucide-react'
 import { useLang } from '@/context/LanguageContext'
 import translations from '@/lib/i18n'
 
@@ -75,7 +75,7 @@ export default function Hero() {
 
         <motion.div
           variants={item}
-          className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+          className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center items-center"
         >
           {/* Fiverr */}
           <Link
@@ -87,6 +87,15 @@ export default function Hero() {
             <span className="relative z-10">Fiverr</span>
             <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
           </Link>
+
+          {/* Email / Gmail */}
+          <a
+            href="mailto:pablomrtinezzz@gmail.com"
+            className="inline-flex items-center gap-2 px-10 py-5 font-mono text-base rounded-xl border border-emerald-400/30 text-emerald-400 hover:border-emerald-400 hover:bg-emerald-400/5 transition-all duration-200"
+          >
+            <Mail className="w-5 h-5" />
+            <span>Email</span>
+          </a>
 
           {/* GitHub */}
           <Link

@@ -2,7 +2,6 @@
 
 import { useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { MapPin, Flame, Plane, Heart, GraduationCap, Waves } from 'lucide-react'
 import Image from 'next/image'
 import { useLang } from '@/context/LanguageContext'
 import translations from '@/lib/i18n'
@@ -50,15 +49,6 @@ export default function About() {
   const { lang } = useLang()
   const tr = translations[lang].about
 
-  const highlights = [
-    { icon: MapPin, label: 'Gran Canaria' },
-    { icon: GraduationCap, label: tr.erasmus },
-    { icon: Flame, label: 'Gym' },
-    { icon: Waves, label: 'Surf' },
-    { icon: Plane, label: tr.japan },
-    { icon: Heart, label: 'Hip-Hop & R&B' },
-  ]
-
   return (
     <section id="about" ref={ref} className="relative py-12 md:py-16 overflow-hidden">
       <div className="absolute inset-0 bg-grid-subtle pointer-events-none" />
@@ -76,9 +66,9 @@ export default function About() {
         </motion.div>
 
         {/* 4fr text / 5fr photos — gives photos more room */}
-        <div className="grid grid-cols-1 lg:grid-cols-[4fr_5fr] gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[4fr_5fr] gap-12 lg:gap-16 items-center">
 
-          {/* Left — bio + highlights */}
+          {/* Left — bio */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
@@ -88,67 +78,34 @@ export default function About() {
               {lang === 'es' ? (
                 <>
                   <p>
-                    Hola, soy Pablo. De <span className="text-white font-medium">Gran Canaria</span>.
-                    Soy alguien tranquilo que, el año pasado, decidió hacer las maletas en mitad de la carrera,
-                    cruzó Europa y se plantó en Polonia con una mochila y la intención clara de no desperdiciar ni un segundo.
+                    Soy Pablo, estudiante de Ciencia e Ingeniería de Datos de Gran Canaria.
                   </p>
                   <p>
-                    Estudio Ingeniería de Datos porque entiendo que es la herramienta más potente que tenemos
-                    para transformar datos en realidades. No es solo vocación, es estrategia: tengo objetivos
-                    muy claros. Quiero <span className="text-neon-cyan">viajar a Japón</span>, comprarle
-                    a mis padres esa caravana para que recorran el mundo, construir mi propia familia y
-                    alcanzar la <span className="text-neon-cyan">libertad financiera</span> necesaria para vivir sin ataduras.
+                    Me especializo en Ingeniería de Datos porque es la vía más directa para transformar información en impacto real. Mi enfoque es estratégico: construyo y automatizo para alcanzar metas tangibles. Mis objetivos están definidos: lograr independencia financiera, viajar a Japón y dar a mi familia el futuro y la libertad que quiero para ellos.
                   </p>
                   <p>
-                    Cuando cierro el editor de código, el ritmo cambia: me encontrarás entrenando en el gimnasio,
-                    buscando una ola sobre la tabla o simplemente desconectando con música durante horas.
-                    Ese equilibrio es el que mantiene mi mente afilada.
+                    Lejos del ordenador, el ritmo cambia. Soy una persona común con sus aficiones: hago surf, desconecto con música, entreno. Ese contraste es lo que me permite mantener el enfoque cuando vuelvo a la pantalla.
                   </p>
                   <p className="text-gray-400 italic font-mono text-sm border-l-2 border-neon-cyan/30 pl-4 py-1">
-                    Tengo prisa, pero no demasiada. De momento, dejo que el trabajo hable por mí.
+                    Me centro en la ejecución. Prefiero que mis proyectos y resultados hablen por mí.
                   </p>
                 </>
               ) : (
                 <>
                   <p>
-                    Hey, I&apos;m Pablo. From <span className="text-white font-medium">Gran Canaria</span>.
-                    A calm person who, last year, decided to pack up mid-degree, crossed Europe, and landed in
-                    Poland with a backpack and one clear intention: not to waste a single second.
+                    I&apos;m Pablo, a Data Science and Engineering student from Gran Canaria.
                   </p>
                   <p>
-                    I study Data Engineering because I see it as the most powerful tool we have to turn data
-                    into reality. It&apos;s not just a passion — it&apos;s a strategy. My goals are crystal clear:
-                    I want to <span className="text-neon-cyan">travel to Japan</span>, buy my parents that
-                    campervan so they can explore the world, build my own family, and reach the{' '}
-                    <span className="text-neon-cyan">financial freedom</span> to live without limits.
+                    I specialize in Data Engineering because it is the most direct path to turn information into real impact. My approach is strategic: I build and automate to achieve tangible goals. My goals are defined: achieve financial independence, travel to Japan, and give my family the future and freedom I want for them.
                   </p>
                   <p>
-                    When I close the code editor, the rhythm shifts: you&apos;ll find me training at the gym,
-                    chasing waves on a board, or just zoning out with music for hours. That balance is what
-                    keeps my mind sharp.
+                    Away from the computer, the rhythm changes. I&apos;m an ordinary person with my hobbies: I surf, disconnect with music, workout. That contrast is what allows me to stay focused when I return to the screen.
                   </p>
                   <p className="text-gray-400 italic font-mono text-sm border-l-2 border-neon-cyan/30 pl-4 py-1">
-                    I&apos;m in a hurry, but not too much of one. For now, I&apos;ll let the work speak for itself.
+                    I focus on execution. I prefer my projects and results to speak for themselves.
                   </p>
                 </>
               )}
-            </div>
-
-            <div className="mt-10 flex flex-col gap-3">
-              {highlights.map(({ icon: Icon, label }, i) => (
-                <motion.div
-                  key={label}
-                  initial={{ opacity: 0, x: -16 }}
-                  animate={inView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.5, delay: 0.3 + i * 0.08 }}
-                  className="flex items-center gap-3 group"
-                >
-                  <div className="w-8 h-8 rounded-lg border border-neon-cyan/20 bg-neon-cyan/5 flex items-center justify-center shrink-0 group-hover:border-neon-cyan/40 transition-colors">
-                    <Icon className="w-3.5 h-3.5 text-neon-cyan" />
-                  </div>
-                  <p className="text-sm font-medium text-white">{label}</p>
-                </motion.div>
-              ))}
             </div>
           </motion.div>
 

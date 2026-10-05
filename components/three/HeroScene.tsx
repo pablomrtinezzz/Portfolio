@@ -13,7 +13,7 @@
  *  5. Two colored point lights give the geometry a cyan/teal rim
  */
 
-import { useRef, useMemo } from 'react'
+import { useRef, useMemo, useState, useEffect } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Stars, Float } from '@react-three/drei'
 import * as THREE from 'three'
@@ -84,28 +84,48 @@ function ParticleField() {
 }
 
 export default function HeroScene() {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const [isVisible, setIsVisible] = useState(true)
+
+  useEffect(() => {
+    const el = containerRef.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting)
+      },
+      { threshold: 0.05 }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <Canvas
-      camera={{ position: [0, 0, 7], fov: 55 }}
-      className="!absolute inset-0"
-      gl={{ antialias: true, alpha: true }}
-    >
-      <ambientLight intensity={0.15} />
-      <pointLight position={[8, 8, 8]} intensity={2} color="#00d4ff" />
-      <pointLight position={[-8, -8, -8]} intensity={1} color="#00f5d4" />
+    <div ref={containerRef} className="absolute inset-0">
+      <Canvas
+        camera={{ position: [0, 0, 7], fov: 55 }}
+        className="!absolute inset-0"
+        dpr={[1, 1.5]}
+        frameloop={isVisible ? 'always' : 'never'}
+        gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+      >
+        <ambientLight intensity={0.15} />
+        <pointLight position={[8, 8, 8]} intensity={2} color="#00d4ff" />
+        <pointLight position={[-8, -8, -8]} intensity={1} color="#00f5d4" />
 
-      <Stars
-        radius={80}
-        depth={60}
-        count={2500}
-        factor={3}
-        saturation={0}
-        fade
-        speed={0.4}
-      />
+        <Stars
+          radius={80}
+          depth={60}
+          count={2500}
+          factor={3}
+          saturation={0}
+          fade
+          speed={0.4}
+        />
 
-      <FloatingGeometry />
-      <ParticleField />
-    </Canvas>
+        <FloatingGeometry />
+        <ParticleField />
+      </Canvas>
+    </div>
   )
 }
