@@ -25,6 +25,7 @@ const translations = {
       swipeHint: '← Desliza para ver más →',
       terminal: ['Iniciando módulo...', 'Sistema listo', 'Cargando datos...', 'Pipeline activo'] as const,
       defaultPdf: 'Ver informe PDF',
+      live: 'Ver en directo',
     },
     stack: {
       label: '— Stack técnico',
@@ -67,6 +68,7 @@ const translations = {
       swipeHint: '← Swipe for more →',
       terminal: ['Initializing module...', 'System ready', 'Loading data...', 'Pipeline active'] as const,
       defaultPdf: 'View PDF report',
+      live: 'Open live app',
     },
     stack: {
       label: '— Tech stack',

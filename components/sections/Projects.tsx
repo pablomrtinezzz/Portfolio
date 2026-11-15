@@ -2,7 +2,7 @@
 
 import { useRef, useState, useEffect } from 'react'
 import { motion, useMotionValue } from 'framer-motion'
-import { ExternalLink, Lock, ChevronLeft, ChevronRight, FileText } from 'lucide-react'
+import { ExternalLink, Lock, ChevronLeft, ChevronRight, FileText, Globe } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useInView } from 'framer-motion'
@@ -112,10 +112,11 @@ function ImageArea({ project, index, terminalLines }: {
 
 // ─── Card ─────────────────────────────────────────────────────────────────────
 
-function ProjectCard({ project, index, defaultPdf, terminalLines }: {
+function ProjectCard({ project, index, defaultPdf, liveLabel, terminalLines }: {
   project: Project
   index: number
   defaultPdf: string
+  liveLabel: string
   terminalLines: readonly [string, string, string, string]
 }) {
   const { lang } = useLang()
@@ -146,6 +147,20 @@ function ProjectCard({ project, index, defaultPdf, terminalLines }: {
           </div>
 
           <div className="flex flex-col gap-2">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 font-mono text-xs font-semibold rounded-lg bg-neon-cyan text-black hover:brightness-110 transition-all duration-200 w-fit"
+                onClick={(e) => e.stopPropagation()}
+                draggable={false}
+              >
+                <Globe className="w-3 h-3" />
+                <span>{liveLabel}</span>
+              </a>
+            )}
+
             <Link
               href={project.githubUrl}
               target="_blank"
@@ -276,6 +291,7 @@ export default function Projects() {
             project={project}
             index={i}
             defaultPdf={tr.defaultPdf}
+            liveLabel={tr.live}
             terminalLines={tr.terminal}
           />
         ))}

@@ -10,6 +10,8 @@ export interface Project {
   githubCopy: string
   githubCopyEn?: string
   githubUrl: string
+  /** Public, deployed version of the project (optional) */
+  liveUrl?: string
   gradient: string
   /** Paths under /public. Empty → terminal mock is shown. */
   images: string[]
@@ -20,27 +22,31 @@ export interface Project {
 }
 
 export const projects: Project[] = [
-  // 1 — Work in progress, always first
+  // 1 — Live product, always first
   {
-    id: 3,
-    title: 'Kognis',
+    id: 6,
+    title: 'Wavez',
     description:
-      'Aplicación PWA offline-first con sincronización de datos en segundo plano y arquitectura escalable.',
+      'Parte de olas de Gran Canaria en producción: nota de 0 a 10 por spot y hora a partir de modelos oceánicos abiertos, marea, viento, webcams en directo y fotos verificadas por GPS. Arquitectura hexagonal, datos refrescados con GitHub Actions y metodología publicada.',
     descriptionEn:
-      'Offline-first PWA with background data sync and a scalable architecture.',
-    status: 'Currently Developing',
-    tech: ['React', 'TypeScript', 'IndexedDB', 'PWA'],
-    githubCopy: 'Extraer registros del núcleo',
-    githubCopyEn: 'Extract core logs',
-    githubUrl: 'https://github.com/pablomrtinezzz/Kognis',
-    gradient: 'from-emerald-600/20 via-teal-500/10 to-transparent',
+      'Live surf forecast for Gran Canaria: a 0–10 score per spot and hour built from open ocean models, tides, wind, live webcams and GPS-verified community photos. Hexagonal architecture, data refreshed by GitHub Actions and a published methodology.',
+    status: 'MVP',
+    tech: ['Next.js 16', 'TypeScript', 'Supabase', 'Open-Meteo', 'GitHub Actions'],
+    githubCopy: 'Ver código fuente',
+    githubCopyEn: 'View source code',
+    githubUrl: 'https://github.com/pablomrtinezzz/Wavez',
+    liveUrl: 'https://wavez-pi.vercel.app',
+    gradient: 'from-sky-600/20 via-cyan-500/10 to-transparent',
     images: [
-      '/projects/kognis/384shots_so.webp',
-      '/projects/kognis/581shots_so.webp',
-      '/projects/kognis/664shots_so.webp',
-      '/projects/kognis/838shots_so.webp',
-      '/projects/kognis/955shots_so.webp',
+      '/projects/wavez/screen-1.webp',
+      '/projects/wavez/screen-3.webp',
+      '/projects/wavez/screen-2.webp',
+      '/projects/wavez/screen-4.webp',
+      '/projects/wavez/screen-5.webp',
     ],
+    pdfUrl: 'https://wavez-pi.vercel.app/wavez-metodologia.pdf',
+    pdfCopy: 'Leer la metodología',
+    pdfCopyEn: 'Read the methodology',
   },
   // 2 — Full B2B platform, most complete showcase
   {
