@@ -18,7 +18,26 @@ export default function Navbar() {
     { href: '#stack', label: tr.nav.stack },
     { href: '#about', label: tr.nav.about },
     { href: '#picks', label: tr.nav.picks },
+    { href: '#contact', label: tr.nav.contact },
   ]
+
+  // Highlight the section currently in view
+  const [active, setActive] = useState<string | null>(null)
+  useEffect(() => {
+    const ids = ['projects', 'stack', 'about', 'picks', 'contact']
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+        if (visible) setActive(`#${visible.target.id}`)
+      },
+      { rootMargin: '-45% 0px -50% 0px', threshold: [0, 0.25, 0.5, 1] }
+    )
+    ids.forEach((id) => {
+      const el = document.getElementById(id)
+      if (el) observer.observe(el)
+    })
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50)
@@ -50,10 +69,11 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm text-gray-400 hover:text-white transition-colors duration-200 relative group"
+              aria-current={active === link.href ? 'true' : undefined}
+              className={`text-sm transition-colors duration-200 relative group ${active === link.href ? 'text-white' : 'text-gray-400 hover:text-white'}`}
             >
               {link.label}
-              <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-neon-cyan group-hover:w-full transition-all duration-300" />
+              <span className={`absolute -bottom-0.5 left-0 h-px bg-neon-cyan transition-all duration-300 ${active === link.href ? 'w-full' : 'w-0 group-hover:w-full'}`} />
             </Link>
           ))}
 
@@ -61,6 +81,8 @@ export default function Navbar() {
           <div className="flex items-center gap-1 font-mono text-xs">
             <button
               onClick={() => setLang('es')}
+              aria-pressed={lang === 'es'}
+              aria-label="Español"
               className={`transition-colors ${lang === 'es' ? 'text-neon-cyan' : 'text-gray-600 hover:text-gray-400'}`}
             >
               ES
@@ -68,6 +90,8 @@ export default function Navbar() {
             <span className="text-gray-700">/</span>
             <button
               onClick={() => setLang('en')}
+              aria-pressed={lang === 'en'}
+              aria-label="English"
               className={`transition-colors ${lang === 'en' ? 'text-neon-cyan' : 'text-gray-600 hover:text-gray-400'}`}
             >
               EN
@@ -88,6 +112,7 @@ export default function Navbar() {
           className="md:hidden text-gray-400 hover:text-white p-2"
           onClick={() => setMenuOpen((v) => !v)}
           aria-label="Toggle menu"
+          aria-expanded={menuOpen}
         >
           {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -117,6 +142,8 @@ export default function Navbar() {
               <div className="flex items-center gap-2 font-mono text-xs">
                 <button
                   onClick={() => setLang('es')}
+              aria-pressed={lang === 'es'}
+              aria-label="Español"
                   className={`transition-colors ${lang === 'es' ? 'text-neon-cyan' : 'text-gray-600'}`}
                 >
                   ES
@@ -124,6 +151,8 @@ export default function Navbar() {
                 <span className="text-gray-700">/</span>
                 <button
                   onClick={() => setLang('en')}
+              aria-pressed={lang === 'en'}
+              aria-label="English"
                   className={`transition-colors ${lang === 'en' ? 'text-neon-cyan' : 'text-gray-600'}`}
                 >
                   EN

@@ -7,6 +7,7 @@ const translations = {
       stack: 'Stack',
       about: 'Sobre mí',
       picks: 'Picks personales',
+      contact: 'Contacto',
       hire: 'Contratar',
     },
     hero: {
@@ -44,6 +45,15 @@ const translations = {
       albums: { label: 'Álbumes en bucle', description: 'Lo que suena mientras codifico' },
       movies: { label: 'Películas top', description: 'Las que te hacen pensar después' },
     },
+    contact: {
+      label: '— Contacto',
+      heading: '¿Construimos algo juntos?',
+      body: 'Freelance, colaboraciones o una idea que quieras llevar a producción: cuéntame qué tienes en mente y te respondo lo antes posible.',
+      location: 'Gran Canaria · trabajo en remoto',
+      copy: 'Copiar',
+      copied: 'Copiado',
+      fiverr: 'Contratar en Fiverr',
+    },
     footer: { builtWith: 'Construido con Next.js · Tailwind · Framer Motion · R3F' },
   },
   en: {
@@ -52,6 +62,7 @@ const translations = {
       stack: 'Stack',
       about: 'About',
       picks: 'Personal picks',
+      contact: 'Contact',
       hire: 'Hire me',
     },
     hero: {
@@ -88,6 +99,15 @@ const translations = {
       heading: 'Personal picks',
       albums: { label: 'On repeat', description: 'What plays while I code' },
       movies: { label: 'Top films', description: 'The ones that make you think' },
+    },
+    contact: {
+      label: '— Contact',
+      heading: "Let's build something together",
+      body: "Freelance work, collaborations or an idea you want to take to production: tell me what you have in mind and I'll get back to you as soon as I can.",
+      location: 'Gran Canaria · working remotely',
+      copy: 'Copy',
+      copied: 'Copied',
+      fiverr: 'Hire me on Fiverr',
     },
     footer: { builtWith: 'Built with Next.js · Tailwind · Framer Motion · R3F' },
   },

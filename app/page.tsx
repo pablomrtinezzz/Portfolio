@@ -4,6 +4,7 @@ import Projects from '@/components/sections/Projects'
 import Stack from '@/components/sections/Stack'
 import About from '@/components/sections/About'
 import Recommendations from '@/components/sections/Recommendations'
+import Contact from '@/components/sections/Contact'
 import Footer from '@/components/Footer'
 
 export default function HomePage() {
@@ -15,6 +16,7 @@ export default function HomePage() {
       <Stack />
       <About />
       <Recommendations />
+      <Contact />
       <Footer />
     </main>
   )
