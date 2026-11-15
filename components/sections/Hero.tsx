@@ -3,7 +3,8 @@
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { Github, ChevronDown, Linkedin, Mail } from 'lucide-react'
+import { Github, ChevronDown, Linkedin, Mail, ArrowRight } from 'lucide-react'
+import { useReducedMotion } from 'framer-motion'
 import { useLang } from '@/context/LanguageContext'
 import translations from '@/lib/i18n'
 
@@ -25,14 +26,18 @@ const item = {
 export default function Hero() {
   const { lang } = useLang()
   const tr = translations[lang].hero
+  // The 3D background is decorative: skip it for people who ask for less motion
+  const reduceMotion = useReducedMotion()
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-void">
       <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
 
-      <div className="absolute inset-0 pointer-events-none">
-        <HeroScene />
-      </div>
+      {!reduceMotion && (
+        <div className="absolute inset-0 pointer-events-none">
+          <HeroScene />
+        </div>
+      )}
 
       <div className="absolute inset-0 bg-gradient-radial from-transparent via-void/60 to-void pointer-events-none" />
       <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-void to-transparent pointer-events-none" />
@@ -44,12 +49,18 @@ export default function Hero() {
         initial="hidden"
         animate="show"
       >
-        {/* Status chip */}
+        {/* Latest work */}
         <motion.div variants={item} className="flex justify-center mb-6">
-          <span className="inline-flex items-center gap-2 px-3 py-1.5 font-mono text-xs border border-neon-cyan/30 bg-neon-cyan/5 text-neon-cyan rounded-full backdrop-blur-sm">
+          <Link
+            href="#projects"
+            className="group inline-flex items-center gap-2 px-3 py-1.5 font-mono text-xs border border-neon-cyan/30 bg-neon-cyan/5 text-neon-cyan rounded-full backdrop-blur-sm hover:border-neon-cyan hover:bg-neon-cyan/10 transition-colors"
+          >
             <span className="w-1.5 h-1.5 rounded-full bg-neon-cyan animate-pulse" />
-            {tr.status}
-          </span>
+            <span className="text-white/80">{tr.newLabel}</span>
+            <span className="sm:hidden">Wavez</span>
+            <span className="hidden sm:inline">{tr.newProject}</span>
+            <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
+          </Link>
         </motion.div>
 
         <motion.h1
@@ -67,60 +78,66 @@ export default function Hero() {
           variants={item}
           className="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed"
         >
-          {tr.subtitle}
+          {tr.subtitle}{' '}
           <br className="hidden md:block" />
           {tr.available}{' '}
           <span className="text-neon-cyan font-medium">{tr.global}</span>.
         </motion.p>
 
-        <motion.div
-          variants={item}
-          className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center items-center"
-        >
-          {/* Fiverr */}
-          <Link
-            href="https://www.fiverr.com/users/pmartinez_tech"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative inline-flex items-center gap-2 px-10 py-5 rounded-xl font-bold text-base text-void bg-neon-blue overflow-hidden transition-transform duration-200 hover:scale-105 animate-glow-pulse"
-          >
-            <span className="relative z-10">Fiverr</span>
-            <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-          </Link>
+        <motion.div variants={item} className="flex flex-col items-center gap-5">
+          <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+            {/* Primary: hire */}
+            <Link
+              href="https://www.fiverr.com/users/pmartinez_tech"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-bold text-base text-void bg-neon-blue overflow-hidden transition-transform duration-200 hover:scale-[1.03] animate-glow-pulse"
+            >
+              <span className="relative z-10">{tr.hire}</span>
+              <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+            </Link>
 
-          {/* Email / Gmail */}
-          <a
-            href="mailto:pablomrtinezzz@gmail.com"
-            className="inline-flex items-center gap-2 px-10 py-5 font-mono text-base rounded-xl border border-emerald-400/30 text-emerald-400 hover:border-emerald-400 hover:bg-emerald-400/5 transition-all duration-200"
-          >
-            <Mail className="w-5 h-5" />
-            <span>Email</span>
-          </a>
+            {/* Secondary: see the work */}
+            <Link
+              href="#projects"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-mono text-base border border-neon-cyan/40 text-neon-cyan hover:border-neon-cyan hover:bg-neon-cyan/5 transition-all duration-200"
+            >
+              {tr.seeProjects}
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
 
-          {/* GitHub */}
-          <Link
-            href="https://github.com/pablomrtinezzz"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-10 py-5 font-mono text-base rounded-xl border border-neon-cyan/30 text-neon-cyan hover:border-neon-cyan hover:bg-neon-cyan/5 transition-all duration-200"
-          >
-            <Github className="w-5 h-5" />
-            <span>GitHub</span>
-          </Link>
-
-          {/* LinkedIn */}
-          <Link
-            href="https://www.linkedin.com/in/pablomrtinezzz/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-10 py-5 font-mono text-base rounded-xl border border-blue-400/30 text-blue-400 hover:border-blue-400 hover:bg-blue-400/5 transition-all duration-200"
-          >
-            <Linkedin className="w-5 h-5" />
-            <span>LinkedIn</span>
-          </Link>
+          {/* Channels */}
+          <div className="flex items-center gap-2">
+            <a
+              href="mailto:pablomrtinezzz@gmail.com"
+              className="inline-flex items-center gap-2 px-4 py-2 font-mono text-sm rounded-lg text-gray-400 hover:text-emerald-400 hover:bg-white/5 transition-colors"
+            >
+              <Mail className="w-4 h-4" />
+              Email
+            </a>
+            <Link
+              href="https://github.com/pablomrtinezzz"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 font-mono text-sm rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors"
+            >
+              <Github className="w-4 h-4" />
+              GitHub
+            </Link>
+            <Link
+              href="https://www.linkedin.com/in/pablomrtinezzz/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 font-mono text-sm rounded-lg text-gray-400 hover:text-blue-400 hover:bg-white/5 transition-colors"
+            >
+              <Linkedin className="w-4 h-4" />
+              LinkedIn
+            </Link>
+          </div>
         </motion.div>
 
-        <motion.div variants={item} className="mt-20 flex flex-col items-center gap-2">
+        <motion.div variants={item} className="mt-14 flex flex-col items-center gap-2">
           <span className="font-mono text-xs text-gray-600 tracking-widest uppercase">scroll</span>
           <motion.div
             animate={{ y: [0, 8, 0] }}

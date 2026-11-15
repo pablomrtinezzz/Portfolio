@@ -11,7 +11,10 @@ const translations = {
       hire: 'Contratar',
     },
     hero: {
-      status: 'Sistema online',
+      newLabel: 'Nuevo:',
+      newProject: 'Wavez, el parte de olas de Gran Canaria',
+      hire: 'Contratar en Fiverr',
+      seeProjects: 'Ver proyectos',
       titleLine1: 'Ingeniero.',
       titleLine2: 'Científico',
       titleLine3: 'de Datos.',
@@ -66,7 +69,10 @@ const translations = {
       hire: 'Hire me',
     },
     hero: {
-      status: 'System online',
+      newLabel: 'New:',
+      newProject: 'Wavez, a surf forecast for Gran Canaria',
+      hire: 'Hire me on Fiverr',
+      seeProjects: 'See projects',
       titleLine1: 'Engineer.',
       titleLine2: 'Data',
       titleLine3: 'Scientist.',

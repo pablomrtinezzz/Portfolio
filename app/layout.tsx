@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { LanguageProvider } from '@/context/LanguageContext'
+import { MotionProvider } from '@/context/MotionProvider'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -59,7 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${inter.variable} font-sans bg-void text-gray-100 antialiased overflow-x-hidden`}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         <LanguageProvider>
-          {children}
+          <MotionProvider>{children}</MotionProvider>
         </LanguageProvider>
         {/* Cookieless page-view analytics (Vercel → Analytics) */}
         <Analytics />
