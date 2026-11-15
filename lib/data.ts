@@ -98,11 +98,11 @@ export const projects: Project[] = [
     id: 5,
     title: 'LiveSportsPromo',
     description:
-      'Plataforma interactiva enfocada en la promoción, gestión y visualización de eventos deportivos en directo.',
+      'Sistema orientado a eventos que captura partidos de fútbol en directo y el sentimiento en redes sociales, los persiste en un Event Store y Datamart y expone una API REST con promociones dinámicas según lo que pasa en el partido.',
     descriptionEn:
-      'Interactive platform for the promotion, management, and visualization of live sports events.',
+      'Event-driven system that captures live football events and social-media sentiment, persists them to an Event Store and Datamart, and exposes a REST API with dynamic, match-aware promotions.',
     status: 'Done',
-    tech: ['Desarrollo Web', 'Frontend', 'Backend'],
+    tech: ['Java 22', 'ActiveMQ', 'Event-Driven', 'SQLite', 'API REST'],
     githubCopy: 'Acceder a la retransmisión',
     githubCopyEn: 'Access the broadcast',
     githubUrl: 'https://github.com/DACD-Daniel-y-Pablo/LiveSportsPromo',
