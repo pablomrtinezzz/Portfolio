@@ -44,18 +44,29 @@ function FloatingGeometry() {
   )
 }
 
-function ParticleField() {
-  const count = 1500
+/** Deterministic PRNG so the particle cloud is identical on every render (pure). */
+function mulberry32(seed: number) {
+  return () => {
+    seed |= 0
+    seed = (seed + 0x6d2b79f5) | 0
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
 
+const PARTICLE_COUNT = 1500
+const PARTICLE_POSITIONS = (() => {
+  const random = mulberry32(42)
+  const positions = new Float32Array(PARTICLE_COUNT * 3)
+  for (let i = 0; i < positions.length; i++) positions[i] = (random() - 0.5) * 22
+  return positions
+})()
+
+function ParticleField() {
   const geometry = useMemo(() => {
     const geo = new THREE.BufferGeometry()
-    const positions = new Float32Array(count * 3)
-    for (let i = 0; i < count; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 22
-      positions[i * 3 + 1] = (Math.random() - 0.5) * 22
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 22
-    }
-    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3))
+    geo.setAttribute('position', new THREE.BufferAttribute(PARTICLE_POSITIONS, 3))
     return geo
   }, [])
 
