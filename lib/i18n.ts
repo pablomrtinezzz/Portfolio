@@ -26,6 +26,8 @@ const translations = {
       terminal: ['Iniciando módulo...', 'Sistema listo', 'Cargando datos...', 'Pipeline activo'] as const,
       defaultPdf: 'Ver informe PDF',
       live: 'Ver en directo',
+      prev: 'Proyecto anterior',
+      next: 'Proyecto siguiente',
     },
     stack: {
       label: '— Stack técnico',
@@ -69,6 +71,8 @@ const translations = {
       terminal: ['Initializing module...', 'System ready', 'Loading data...', 'Pipeline active'] as const,
       defaultPdf: 'View PDF report',
       live: 'Open live app',
+      prev: 'Previous project',
+      next: 'Next project',
     },
     stack: {
       label: '— Tech stack',

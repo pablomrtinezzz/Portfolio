@@ -1,7 +1,7 @@
 'use client'
 
-import { useRef, useState, useEffect } from 'react'
-import { motion, useMotionValue } from 'framer-motion'
+import { useRef, useState, useEffect, useCallback } from 'react'
+import { motion, useMotionValue, useMotionValueEvent, animate } from 'framer-motion'
 import { ExternalLink, Lock, ChevronLeft, ChevronRight, FileText, Globe } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -207,7 +207,40 @@ export default function Projects() {
 
   const [leftConstraint, setLeftConstraint] = useState(-2000)
   const leftConstraintRef = useRef(-2000)
-  leftConstraintRef.current = leftConstraint
+  const [activeIndex, setActiveIndex] = useState(0)
+  /** Card the carousel is heading to (ahead of activeIndex while animating). */
+  const targetIndex = useRef(0)
+
+  /** Offset of each card relative to the first one. */
+  const cardOffsets = useCallback(() => {
+    const el = carouselRef.current
+    if (!el) return [0]
+    const cards = Array.from(el.querySelectorAll<HTMLElement>('article'))
+    const first = cards[0]?.offsetLeft ?? 0
+    return cards.map((c) => c.offsetLeft - first)
+  }, [])
+
+  const goTo = useCallback(
+    (i: number) => {
+      const offsets = cardOffsets()
+      const index = Math.max(0, Math.min(offsets.length - 1, i))
+      targetIndex.current = index
+      const target = Math.min(0, Math.max(leftConstraintRef.current, -offsets[index]))
+      animate(x, target, { type: 'spring', stiffness: 260, damping: 34 })
+    },
+    [cardOffsets, x]
+  )
+
+  // Keep the counter and arrows in sync however the carousel moved (drag, wheel, buttons)
+  useMotionValueEvent(x, 'change', (v) => {
+    const offsets = cardOffsets()
+    let nearest = 0
+    offsets.forEach((o, i) => {
+      if (Math.abs(-v - o) < Math.abs(-v - offsets[nearest])) nearest = i
+    })
+    if (v <= leftConstraintRef.current + 4) nearest = offsets.length - 1
+    setActiveIndex(nearest)
+  })
 
   // Calculate real drag constraint from DOM after layout settles
   useEffect(() => {
@@ -234,6 +267,15 @@ export default function Projects() {
       if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return
       e.preventDefault()
       x.set(Math.max(leftConstraintRef.current, Math.min(0, x.get() - e.deltaX)))
+      // Keep the arrow buttons in step with wheel scrolling
+      const offsets = Array.from(carouselRef.current?.querySelectorAll<HTMLElement>('article') ?? []).map(
+        (c, _, all) => c.offsetLeft - (all[0]?.offsetLeft ?? 0)
+      )
+      let nearest = 0
+      offsets.forEach((o, i) => {
+        if (Math.abs(-x.get() - o) < Math.abs(-x.get() - offsets[nearest])) nearest = i
+      })
+      targetIndex.current = nearest
     }
     el.addEventListener('wheel', onWheel, { passive: false })
     return () => el.removeEventListener('wheel', onWheel)
@@ -258,28 +300,64 @@ export default function Projects() {
               {tr.heading}
             </h2>
           </div>
-          <span className="hidden md:block text-xs text-gray-600 font-mono">
-            {tr.scrollHint}
-          </span>
+          <div className="flex items-center gap-4">
+            <span className="hidden lg:block text-xs text-gray-600 font-mono">{tr.scrollHint}</span>
+            <span className="font-mono text-xs text-gray-500 tabular-nums" aria-live="polite">
+              {String(activeIndex + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+            </span>
+            <div className="flex gap-2">
+              <button
+                onClick={() => goTo(targetIndex.current - 1)}
+                disabled={activeIndex === 0}
+                aria-label={tr.prev}
+                className="w-10 h-10 rounded-full border border-white/10 text-gray-300 flex items-center justify-center hover:border-neon-cyan hover:text-neon-cyan transition-colors disabled:opacity-30 disabled:hover:border-white/10 disabled:hover:text-gray-300"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                onClick={() => goTo(targetIndex.current + 1)}
+                disabled={activeIndex === projects.length - 1}
+                aria-label={tr.next}
+                className="w-10 h-10 rounded-full border border-white/10 text-gray-300 flex items-center justify-center hover:border-neon-cyan hover:text-neon-cyan transition-colors disabled:opacity-30 disabled:hover:border-white/10 disabled:hover:text-gray-300"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
         </motion.div>
       </div>
 
       <motion.div
         ref={carouselRef}
-        className="flex gap-6 px-6 md:px-[max(24px,calc((100vw-1280px)/2))] select-none"
+        className="flex gap-6 px-6 md:px-[max(24px,calc((100vw-1280px)/2))] select-none outline-none focus-visible:ring-1 focus-visible:ring-neon-cyan/40 rounded-2xl"
         style={{ x, touchAction: 'pan-y' }}
         drag="x"
         dragConstraints={{ left: leftConstraint, right: 0 }}
         dragElastic={0.08}
-        dragMomentum
+        dragMomentum={false}
         whileTap={{ cursor: 'grabbing' }}
         initial={{ opacity: 0 }}
         animate={isInView ? { opacity: 1 } : {}}
         transition={{ duration: 0.5, delay: 0.2 }}
         onDragStart={() => { wasDragging.current = true }}
         onDragEnd={(_, info) => {
-          void info
           setTimeout(() => { wasDragging.current = false }, 100)
+          // Settle on the nearest card in the direction of the swipe
+          const projected = x.get() + info.velocity.x * 0.2
+          const offsets = cardOffsets()
+          let nearest = 0
+          offsets.forEach((o, i) => {
+            if (Math.abs(-projected - o) < Math.abs(-projected - offsets[nearest])) nearest = i
+          })
+          goTo(nearest)
+        }}
+        tabIndex={0}
+        role="region"
+        aria-roledescription="carousel"
+        aria-label={tr.heading}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowRight') { e.preventDefault(); goTo(targetIndex.current + 1) }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(targetIndex.current - 1) }
         }}
         onClickCapture={(e) => {
           if (wasDragging.current) e.stopPropagation()
